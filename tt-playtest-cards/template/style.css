@@ -1,0 +1,73 @@
+/* =========================================================
+   テストプレイカード デザインテンプレート
+   ここを編集すれば見た目を変えられます（単位は mm / pt）
+   ========================================================= */
+
+/* ---- 基本設定 ---- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", sans-serif; color: #222;
+             -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.sheet { position: relative; width: var(--page-w); height: var(--page-h); overflow: hidden; page-break-after: always; }
+.sheet:last-child { page-break-after: auto; }
+.grid { position: absolute; left: var(--margin-x); top: var(--margin-y);
+        display: grid; grid-template-columns: repeat(var(--cols), var(--card-w));
+        grid-template-rows: repeat(var(--rows), var(--card-h)); }
+
+/* ---- カットライン ---- */
+.cut { position: absolute; z-index: 5; }
+.cut.v { top: 0; bottom: 0; width: 0; border-left: 0.2mm dashed #999; }
+.cut.h { left: 0; right: 0; height: 0; border-top: 0.2mm dashed #999; }
+.sheet-label { position: absolute; left: calc(var(--margin-x) + 2mm); bottom: 2.5mm; font-size: 6pt; color: #aaa; }
+
+/* ---- カード共通 ---- */
+.card { position: relative; width: var(--card-w); height: var(--card-h); overflow: hidden; }
+
+/* 内側の安全枠（ここより外は切りズレで欠ける可能性あり） */
+.card.front::before { content: ""; position: absolute; inset: 2.5mm; border: 0.3mm solid var(--suit);
+                      border-radius: 2.5mm; opacity: .35; }
+
+/* ---- 角のインデックス（数字＋スート） ---- */
+.index { position: absolute; width: 10mm; text-align: center; color: var(--suit); line-height: 1; }
+.index .rank { font-family: "Anton", "Noto Sans CJK JP", sans-serif; font-size: 25pt; letter-spacing: -0.5pt; }
+.index .pip  { font-size: 15pt; margin-top: 1mm; }
+.index.tl { left: 3.5mm;  top: 4mm; }
+.index.tr { right: 3.5mm; top: 4mm; }
+.index.bl { left: 3.5mm;  bottom: 4mm; transform: rotate(180deg); }
+.index.br { right: 3.5mm; bottom: 4mm; transform: rotate(180deg); }
+
+/* ---- カード名 ---- */
+.name { position: absolute; top: 5mm; left: 14mm; right: 14mm; text-align: center;
+        font-size: 8pt; font-weight: 700; line-height: 1.25; }
+
+/* ---- イラスト / アイコン枠 ---- */
+.art { position: absolute; left: 50%; top: 21mm; width: 30mm; height: 30mm; transform: translateX(-50%);
+       display: flex; align-items: center; justify-content: center; text-align: center;
+       border: 0.25mm solid #888; background: #eee; font-size: 9pt; color: #555; }
+.art img { width: 100%; height: 100%; object-fit: contain; }
+.art.art-image { border: none; background: none; }
+.art.art-none { background: none; border: none; }
+.art .big-pip { font-size: 60pt; color: var(--suit); opacity: .9; }
+
+/* ---- 得点バッジ ---- */
+.points { position: absolute; left: 50%; top: 53mm; transform: translateX(-50%);
+          min-width: 9mm; height: 6mm; padding: 0 2mm; border-radius: 3mm; background: var(--suit); color: #fff;
+          display: flex; align-items: baseline; justify-content: center; gap: .5mm; }
+.points span  { font-family: "Anton", sans-serif; font-size: 11pt; line-height: 6mm; }
+.points small { font-size: 6pt; font-weight: 700; }
+
+/* ---- 効果テキスト ---- */
+.text { position: absolute; left: 5mm; right: 5mm; top: 61mm; bottom: 8mm;
+        font-size: 7.5pt; line-height: 1.4; padding: 1.5mm 2mm;
+        border-top: 0.25mm solid var(--suit); }
+
+/* ---- フッター（ゲーム名・版・カードID） ---- */
+.meta { position: absolute; left: 0; right: 0; bottom: 3.5mm; text-align: center; font-size: 5pt; color: #999; }
+
+/* ---- 裏面 ---- */
+.card.back { color: var(--suit); }
+.back-frame { position: absolute; inset: 4mm; border: 0.6mm solid var(--suit); border-radius: 3mm;
+              display: flex; flex-direction: column; align-items: center; justify-content: center;
+              background: repeating-linear-gradient(45deg, transparent 0 3mm, rgba(0,0,0,.05) 3mm 3.6mm); }
+.back-title { font-family: "Anton", "Noto Sans CJK JP", sans-serif; font-size: 18pt; letter-spacing: 1pt; text-align: center; }
+.back-sub { font-size: 8pt; margin-top: 2mm; }

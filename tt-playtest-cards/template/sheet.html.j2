@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Anton"; src: url("{{ font_dir }}/Anton-Regular.ttf"); }
+@page { size: {{ layout.page_w }}mm {{ layout.page_h }}mm; margin: 0; }
+:root {
+  --page-w: {{ layout.page_w }}mm;  --page-h: {{ layout.page_h }}mm;
+  --card-w: {{ layout.card_w }}mm;  --card-h: {{ layout.card_h }}mm;
+  --cols: {{ layout.cols }};        --rows: {{ layout.rows }};
+  --margin-x: {{ layout.margin_x }}mm; --margin-y: {{ layout.margin_y }}mm;
+}
+{{ css | safe }}
+</style>
+</head>
+<body>
+{% for sheet in sheets %}
+<section class="sheet {{ sheet.side }}">
+  <div class="grid">
+  {% for c in sheet.cards %}
+    {% if c is none %}
+    <div class="card empty"></div>
+    {% elif sheet.side == "back" %}
+    {# ───────── 裏面 ───────── #}
+    <div class="card back" style="--suit: {{ back.color | default('#444') }}">
+      <div class="back-frame">
+        <div class="back-title">{{ back.title | default(deck.title) }}</div>
+        {% if back.subtitle %}<div class="back-sub">{{ back.subtitle }}</div>{% endif %}
+      </div>
+    </div>
+    {% else %}
+    {# ───────── 表面 ───────── #}
+    <div class="card front" style="--suit: {{ c.suit_color }}">
+      <div class="index tl"><div class="rank">{{ c.rank }}</div><div class="pip">{{ c.suit_symbol }}</div></div>
+      <div class="index tr"><div class="rank">{{ c.rank }}</div><div class="pip">{{ c.suit_symbol }}</div></div>
+      {% if deck.bottom_index %}
+      <div class="index bl"><div class="rank">{{ c.rank }}</div><div class="pip">{{ c.suit_symbol }}</div></div>
+      <div class="index br"><div class="rank">{{ c.rank }}</div><div class="pip">{{ c.suit_symbol }}</div></div>
+      {% endif %}
+
+      {% if c.name %}<div class="name">{{ c.name }}</div>{% endif %}
+
+      <div class="art art-{{ c.icon_info.kind }}">
+        {% if c.icon_info.kind == "image" %}<img src="{{ c.icon_info.src }}">
+        {% elif c.icon_info.kind == "text" %}<span>{{ c.icon_info.text }}</span>
+        {% else %}<span class="big-pip">{{ c.suit_symbol }}</span>{% endif %}
+      </div>
+
+      {% if c.points %}<div class="points"><span>{{ c.points }}</span><small>{{ deck.points_label | default('点') }}</small></div>{% endif %}
+
+      {% if c.text %}<div class="text">{{ c.text_html | safe }}</div>{% endif %}
+
+      <div class="meta">{{ deck.title }} {{ deck.version }}{% if c.id %} · #{{ c.id }}{% endif %}</div>
+    </div>
+    {% endif %}
+  {% endfor %}
+  </div>
+  {# カットライン：紙の端まで伸ばすので定規・カッターで切りやすい #}
+  {% for i in range(layout.cols + 1) %}<div class="cut v" style="left: calc(var(--margin-x) + var(--card-w) * {{ i }})"></div>{% endfor %}
+  {% for j in range(layout.rows + 1) %}<div class="cut h" style="top: calc(var(--margin-y) + var(--card-h) * {{ j }})"></div>{% endfor %}
+  <div class="sheet-label">{{ deck.title }} {{ deck.version }} — {{ loop.index }}/{{ sheets | length }} {{ "表" if sheet.side == "front" else "裏" }}</div>
+</section>
+{% endfor %}
+</body>
+</html>

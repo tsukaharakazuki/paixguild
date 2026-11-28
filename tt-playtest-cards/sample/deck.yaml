@@ -1,0 +1,36 @@
+# ===== デッキ設定 =====
+title: SAMPLE          # ゲーム名（カード下部・裏面に表示）
+version: v0.1          # 版。テストのたびに上げると、混ざったカードを見分けられる
+output: sample_v0.1    # 出力PDF名（拡張子なし）
+cards: cards.csv       # カードリスト
+template: template     # テンプレートフォルダ（無ければ標準テンプレートを使用）
+
+# 用紙・サイズのプリセット
+#   bridge-a4-10 : 56×87mm  A4横 5×2＝10枚（標準・スリーブ対応）
+#   slides-a4-10 : 57×85mm  A4横 5×2＝10枚（今のスライドに近い寸法）
+#   poker-a4-9   : 63×88mm  A4縦 3×3＝9枚
+#   bridge-a4-9  : 56×87mm  A4縦 3×3＝9枚
+layout: bridge-a4-10
+# layout_override: {card_w: 58, card_h: 88}   # 細かく変えたいとき
+
+bottom_index: false    # true で下側にも逆さインデックス
+points_label: 点
+
+# スート定義：CSV の suit 列の値 → 記号と色
+# 家庭用プリンターのモノクロ印刷でも区別できるよう、記号は全部変える
+suits:
+  red:    {symbol: "★", color: "#E0201B", label: 赤}
+  blue:   {symbol: "●", color: "#1F5FD0", label: 青}
+  green:  {symbol: "▲", color: "#168A3A", label: 緑}
+  black:  {symbol: "■", color: "#333333", label: 黒}
+  trump:  {symbol: "♛", color: "#8A3FC0", label: 切り札}
+
+# 裏面（両面印刷用）
+back:
+  enabled: true
+  title: SAMPLE
+  subtitle: playtest
+  color: "#555555"
+  # 裏面の並び。columns = 紙を左右にめくる向き（推奨）
+  #   プリンターの両面設定は「A4横なら短辺とじ」「A4縦なら長辺とじ」にする
+  mirror: columns
